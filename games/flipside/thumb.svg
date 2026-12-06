@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+<rect width="320" height="200" fill="#0b0d1c"/>
+<g fill="#ffffff" opacity=".5"><rect x="30" y="60" width="2" height="2"/><rect x="90" y="120" width="2" height="2"/><rect x="150" y="50" width="2" height="2"/><rect x="230" y="110" width="2" height="2"/><rect x="280" y="70" width="2" height="2"/><rect x="200" y="85" width="2" height="2"/></g>
+<rect y="0" width="320" height="22" fill="#1b2040"/>
+<rect y="178" width="320" height="22" fill="#1b2040"/>
+<rect y="176" width="320" height="2" fill="#35e0ff"/>
+<rect y="22" width="320" height="2" fill="#35e0ff"/>
+<rect x="120" y="178" width="60" height="22" fill="#05060d"/>
+<g fill="#ff4fa3"><polygon points="40,176 58,140 76,176"/><polygon points="76,176 94,140 112,176"/><polygon points="220,24 238,60 256,24"/></g>
+<rect x="262" y="24" width="38" height="56" fill="#ffb347"/>
+<rect x="166" y="86" width="34" height="34" fill="#35e0ff" transform="rotate(25 183 103)"/>
+<rect x="174" y="94" width="18" height="18" fill="#0b0d1c" transform="rotate(25 183 103)"/>
+<path d="M140 150 L160 130 M140 150 L150 150 M140 150 L140 140" stroke="#35e0ff" stroke-width="3" fill="none" opacity=".6"/>
+</svg>

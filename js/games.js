@@ -10,4 +10,13 @@
  *   src         optional; defaults to games/<id>/index.html
  *   added       date string (YYYY-MM-DD); cards newer than 14 days get a "New" badge
  */
-window.GAMES = [];
+window.GAMES = [
+  {
+    id: "flipside",
+    title: "Flipside",
+    description: "Flip gravity to dodge spikes, gaps and blocks in a runner that never slows down.",
+    category: "Arcade",
+    controls: "Space / click / tap: flip gravity while on a surface. P: pause. M: mute.",
+    added: "2026-12-05",
+  },
+];
