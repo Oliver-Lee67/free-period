@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Period</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1 id="site-name">Free Period</h1>
+      <p id="site-tagline" class="tagline"></p>
+    </div>
+    <input id="search" class="search" type="search" placeholder="Search games  ( / )" aria-label="Search games" autocomplete="off">
+    <button id="save-toggle" class="btn" type="button" aria-expanded="false" aria-controls="save-panel">Save code</button>
+  </header>
+
+  <section id="save-panel" class="panel save-panel" hidden aria-label="Save code">
+    <p class="muted">Your progress lives in this browser. Copy a code to take it to another copy of the site, or paste one here to load it.</p>
+    <div class="row">
+      <button id="save-copy" class="btn" type="button">Copy save code</button>
+      <span id="copy-status" class="status" role="status"></span>
+    </div>
+    <textarea id="save-out" class="code" rows="3" readonly aria-label="Your save code" placeholder="Your code will appear here"></textarea>
+    <label for="save-in" class="label">Load a save code</label>
+    <textarea id="save-in" class="code" rows="3" placeholder="Paste a code starting with FP1:"></textarea>
+    <div class="row">
+      <button id="save-load" class="btn" type="button">Load save code</button>
+      <span id="load-status" class="status" role="status"></span>
+    </div>
+  </section>
+
+  <main>
+    <nav id="chips" class="chips" aria-label="Categories"></nav>
+
+    <section id="recent-section" hidden>
+      <h2>Recently played</h2>
+      <div id="recent-grid" class="grid"></div>
+    </section>
+    <section id="fav-section" hidden>
+      <h2>Favorites</h2>
+      <div id="fav-grid" class="grid"></div>
+    </section>
+
+    <section>
+      <h2 id="all-heading">All games</h2>
+      <div id="grid" class="grid"></div>
+      <p id="empty" class="empty" hidden></p>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/savecode.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/portal.js"></script>
+</body>
+</html>
