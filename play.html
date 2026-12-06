@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Free Period</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="player-page">
+  <div id="stage" class="stage">
+    <header id="bar" class="topbar player-bar">
+      <a id="back" class="icon-btn back" href="index.html" aria-label="Back to all games" title="Back to all games">&larr;</a>
+      <h1 id="game-title" class="player-title"></h1>
+      <button id="controls-toggle" class="btn btn-small" type="button" aria-expanded="true" aria-controls="controls-text">Controls</button>
+      <button id="fav" class="icon-btn" type="button" aria-pressed="false" aria-label="Add to favorites" title="Add to favorites">&#9734;</button>
+      <button id="restart" class="icon-btn" type="button" aria-label="Restart game" title="Restart game">&#8635;</button>
+      <button id="fullscreen" class="icon-btn" type="button" aria-label="Fullscreen" title="Fullscreen">&#9974;</button>
+    </header>
+    <p id="controls-text" class="controls-text muted"></p>
+    <div id="frame-wrap" class="frame-wrap"></div>
+  </div>
+
+  <section id="not-found" class="panel not-found" hidden>
+    <h1>Game not found</h1>
+    <p class="muted">We couldn't find that game. It may have been renamed or removed.</p>
+    <a class="btn" href="index.html">Back to all games</a>
+  </section>
+
+  <script src="js/config.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/games.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/player.js"></script>
+</body>
+</html>

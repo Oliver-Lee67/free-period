@@ -204,3 +204,26 @@ main h2 { font-size: 1.05rem; color: var(--muted); font-weight: 600; margin-bott
 @media (prefers-reduced-motion: reduce) {
   .card { transition: none; }
 }
+
+/* Player */
+
+.player-page { height: 100vh; height: 100dvh; overflow: hidden; }
+
+.stage { display: flex; flex-direction: column; height: 100%; background: var(--bg); }
+
+.player-bar { padding: 6px 14px; gap: 10px; flex: none; }
+.player-title { margin-right: auto; font-size: 1.1rem; color: var(--text); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.btn-small { padding: 5px 14px; font-size: 0.85rem; }
+.icon-btn.on { color: var(--accent); border-color: var(--accent); }
+
+.controls-text { flex: none; padding: 6px 20px; background: var(--surface); border-bottom: 1px solid var(--line); }
+
+.frame-wrap { flex: 1; min-height: 0; position: relative; background: #000; }
+.frame-wrap iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; display: block; }
+
+/* Fullscreen: the container fills the screen, the bar and controls text step aside. */
+.stage.is-fullscreen .player-bar,
+.stage.is-fullscreen .controls-text { display: none; }
+
+.not-found { max-width: 440px; margin: 15vh auto 0; text-align: center; display: grid; gap: 12px; justify-items: center; }
+.not-found[hidden] { display: none; }
