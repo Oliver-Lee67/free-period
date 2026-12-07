@@ -19,4 +19,12 @@ window.GAMES = [
     controls: "Space / click / tap: flip gravity while on a surface. P: pause. M: mute.",
     added: "2026-12-05",
   },
+  {
+    id: "shatter",
+    title: "Shatter",
+    description: "Bounce the ball off your paddle to smash bricks, catch power-ups and clear ever-trickier layouts.",
+    category: "Arcade",
+    controls: "Mouse or Left/Right: move. Space / click: launch ball and fire laser. P: pause. M: mute.",
+    added: "2026-12-05",
+  },
 ];
