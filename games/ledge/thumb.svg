@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+<defs><linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1426"/><stop offset="1" stop-color="#090e1a"/></linearGradient></defs>
+<rect width="320" height="200" fill="url(#bg)"/>
+<rect y="168" width="320" height="32" fill="#26365c"/>
+<rect y="168" width="320" height="4" fill="#3b5190"/>
+<rect x="104" y="168" width="72" height="32" fill="#090e1a"/>
+<g fill="#ff5c8a"><polygon points="106,168 118,146 130,168"/><polygon points="130,168 142,146 154,168"/><polygon points="154,168 166,146 178,168"/></g>
+<rect x="20" y="40" width="70" height="128" fill="#26365c"/>
+<rect x="20" y="40" width="70" height="4" fill="#3b5190"/>
+<rect x="230" y="64" width="70" height="104" fill="#26365c"/>
+<rect x="230" y="64" width="70" height="4" fill="#3b5190"/>
+<rect x="150" y="90" width="48" height="10" fill="#1fb5a6"/>
+<rect x="150" y="90" width="48" height="3" fill="#6af0de"/>
+<rect x="262" y="30" width="22" height="34" fill="#ffc857"/>
+<rect x="266" y="36" width="14" height="28" fill="#6b4a10"/>
+<rect x="156" y="58" width="16" height="22" rx="4" fill="#5fd0ff"/>
+<rect x="156" y="58" width="16" height="5" rx="3" fill="#c9f0ff"/>
+<rect x="165" y="66" width="4" height="5" fill="#0a1626"/>
+<path d="M120 100 Q140 50 158 76" stroke="#5fd0ff" stroke-width="2" fill="none" stroke-dasharray="4 4" opacity=".6"/>
+</svg>

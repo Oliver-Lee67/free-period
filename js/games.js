@@ -51,4 +51,12 @@ window.GAMES = [
     controls: "P1: WASD move, Q dash. P2: Arrows move, / or Right Shift dash. 1/2: pick mode. P: pause. M: mute.",
     added: "2026-12-05",
   },
+  {
+    id: "ledge",
+    title: "Ledge",
+    description: "Run, jump and wall-jump through 12 spike-filled rooms in a race against your own best time.",
+    category: "Platformer",
+    controls: "Arrows / A D: run. Space / W / Up: jump (hold for height), wall-jump off walls. P: pause. M: mute.",
+    added: "2026-12-05",
+  },
 ];
