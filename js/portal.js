@@ -24,10 +24,17 @@
     var a = el("a", "card");
     a.href = "play.html?g=" + encodeURIComponent(g.id);
     var img = el("img");
-    img.src = g.thumb;
     img.alt = "";
     img.loading = "lazy";
+    function missing() {   // missing thumbnail: show a plain placeholder with the first letter
+      var ph = el("div", "thumb-missing", (g.title || g.id || "?").charAt(0).toUpperCase());
+      ph.setAttribute("aria-hidden", "true");
+      if (img.parentNode) img.parentNode.replaceChild(ph, img);
+    }
+    img.addEventListener("error", missing);
+    img.src = g.thumb;
     a.appendChild(img);
+    if (img.complete && img.naturalWidth === 0 && img.getAttribute("src")) missing();
     if (FPCatalog.isNew(g, Date.now())) a.appendChild(el("span", "badge", "New"));
     var body = el("div", "card-body");
     body.appendChild(el("div", "card-title", g.title));

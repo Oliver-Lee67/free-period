@@ -59,6 +59,8 @@ If your school blocks `github.io`, you can share the preview from your codespace
 
 3. If it works, it prints a link ending in `-8080.` followed by a GitHub address. Share that link. If it fails, it prints the steps to do it by hand (Ports tab, right-click port 8080, Port Visibility, Public).
 
+Friends who open the link may first see a GitHub warning page about accessing a development port; they need to click **Continue** to reach the site.
+
 Warnings:
 
 - GitHub's Codespaces terms say a codespace shouldn't host a production-facing site or be used for things unrelated to developing or testing the project. Misuse can lose you Codespaces access or get the repository disabled. Use this at your own risk.
@@ -80,7 +82,7 @@ A code that is damaged or doesn't belong to this site is refused and changes not
 
 1. Make a folder `games/<id>/`. The `<id>` is lowercase letters, digits and hyphens, for example `my-game`. Put your game's `index.html` in it, along with anything else it needs.
 2. Add one entry to the list in `js/games.js`.
-3. Add a `games/<id>/thumb.svg` picture for the card (or set `thumb` to another image path). Without one, the card shows a broken image.
+3. Add a `games/<id>/thumb.svg` picture for the card (or set `thumb` to another image path). Without one, the card shows a plain placeholder with the game's first letter.
 
 Each entry looks like this:
 
@@ -120,10 +122,12 @@ Rules for games:
 
 ## Run it on your own computer
 
-Any program that serves a folder of files will do. With Python installed, open a terminal in this folder and run:
+Any program that serves a folder of files will do. With Python installed, open a terminal in this folder and run this on Mac or Linux:
 
 ```
-python -m http.server 8080
+python3 -m http.server 8080
 ```
+
+On Windows, use `python` instead of `python3`.
 
 Then open <http://localhost:8080> in your browser. Opening `index.html` directly from the folder as a file may not work, and doesn't at some schools, so use a server.
