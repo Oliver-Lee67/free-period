@@ -1,0 +1,12 @@
+{
+  "name": "Free Period",
+  "image": "mcr.microsoft.com/devcontainers/python:3",
+  "forwardPorts": [8080],
+  "portsAttributes": {
+    "8080": {
+      "label": "Free Period",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postStartCommand": "nohup setsid python3 -m http.server 8080 > /tmp/fp-server.log 2>&1 < /dev/null &"
+}
