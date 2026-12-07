@@ -150,6 +150,40 @@
       grid.forEach(function (g) { count += g.replace(/[^12]/g, "").length; });
       rr++;
     }
+    return makeReachable(grid);
+  }
+
+  // The ball can travel in the margins left, right and above the grid and below it, so the outside
+  // is open. Breakable bricks get broken, so only steel blocks. Any breakable brick that the flood
+  // fill from outside cannot reach is sealed in by steel: turn the steel touching the unreached
+  // region into normal bricks and repeat until nothing is sealed.
+  function makeReachable(grid) {
+    var h = grid.length, w = grid[0].length;
+    for (var guard = 0; guard < h * w; guard++) {
+      var seen = [], r, c;
+      for (r = 0; r < h; r++) { seen.push([]); for (c = 0; c < w; c++) seen[r].push(false); }
+      var stack = [];
+      var push = function (rr, cc) {
+        if (rr < 0 || cc < 0 || rr >= h || cc >= w || seen[rr][cc] || grid[rr].charAt(cc) === "#") return;
+        seen[rr][cc] = true; stack.push([rr, cc]);
+      };
+      for (c = 0; c < w; c++) { push(0, c); push(h - 1, c); }
+      for (r = 0; r < h; r++) { push(r, 0); push(r, w - 1); }
+      while (stack.length) { var p = stack.pop(); push(p[0] + 1, p[1]); push(p[0] - 1, p[1]); push(p[0], p[1] + 1); push(p[0], p[1] - 1); }
+      var sealed = false;
+      for (r = 0; r < h && !sealed; r++) for (c = 0; c < w; c++) if (/[12]/.test(grid[r].charAt(c)) && !seen[r][c]) { sealed = true; break; }
+      if (!sealed) return grid;
+      var fix = [];
+      for (r = 0; r < h; r++) for (c = 0; c < w; c++) {
+        if (grid[r].charAt(c) !== "#") continue;
+        var d = [[1, 0], [-1, 0], [0, 1], [0, -1]];
+        for (var k = 0; k < 4; k++) {
+          var rr = r + d[k][0], cc = c + d[k][1];
+          if (rr >= 0 && cc >= 0 && rr < h && cc < w && !seen[rr][cc] && grid[rr].charAt(cc) !== "#") { fix.push([r, c]); break; }
+        }
+      }
+      fix.forEach(function (f) { grid[f[0]] = grid[f[0]].slice(0, f[1]) + "1" + grid[f[0]].slice(f[1] + 1); });
+    }
     return grid;
   }
 
