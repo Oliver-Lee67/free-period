@@ -169,7 +169,10 @@
   function inputFor(i) {
     if (mode === 1 && i === 1) return { x: ai.ix, y: ai.iy };
     var l, r, u, d;
-    if (i === 0) { l = held.KeyA; r = held.KeyD; u = held.KeyW; d = held.KeyS; }
+    if (i === 0) {
+      l = held.KeyA; r = held.KeyD; u = held.KeyW; d = held.KeyS;
+      if (mode === 1) { l = l || held.ArrowLeft; r = r || held.ArrowRight; u = u || held.ArrowUp; d = d || held.ArrowDown; }
+    }
     else { l = held.ArrowLeft; r = held.ArrowRight; u = held.ArrowUp; d = held.ArrowDown; }
     var x = (r ? 1 : 0) - (l ? 1 : 0), y = (d ? 1 : 0) - (u ? 1 : 0);
     var n = Math.hypot(x, y);
@@ -333,9 +336,13 @@
   window.addEventListener("keydown", function (e) {
     var c = e.code;
     if (!KEYS[c]) return;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;   // leave browser shortcuts alone
     e.preventDefault();
     audio();
-    if (e.repeat) { return; }
+    if (e.repeat) {   // auto-repeat restores a still-held direction after pause/blur; no one-shot actions
+      if (!paused && state !== "title" && state !== "matchEnd") held[c] = true;
+      return;
+    }
     if (c === "KeyM") { muted = !muted; save(KEY_MUTED, muted ? "1" : "0"); sfx.toggle(); return; }
     if (c === "KeyP" || c === "Escape") {
       if (state === "matchEnd") { if (c === "Escape" && lock <= 0) toTitle(); return; }
@@ -359,7 +366,7 @@
     }
     held[c] = true;
     if (c === "KeyQ") dashQueued[0] = true;
-    if ((c === "Slash" || c === "ShiftRight") && mode === 2) dashQueued[1] = true;
+    if (c === "Slash" || c === "ShiftRight") dashQueued[mode === 2 ? 1 : 0] = true;
   });
   window.addEventListener("keyup", function (e) {
     if (KEYS[e.code]) { e.preventDefault(); held[e.code] = false; }
@@ -511,7 +518,7 @@
       text(labels[i], o.x + o.w / 2, o.y + o.h / 2, 22, sel ? "#ffffff" : "#aab3e8", "center");
     }
     text("Click an option, press 1 / 2, or choose with Up/Down and press Enter", W / 2, 388, 15, "#8f9cf0", "center", "normal");
-    text("P1:  W A S D move,  Q dash", W / 2, 424, 18, COLORS[0].main, "center");
+    text("P1:  W A S D move,  Q dash   (1 Player: arrow keys and / also work)", W / 2, 424, 18, COLORS[0].main, "center");
     text("P2:  Arrow keys move,  /  (or Right Shift) dash", W / 2, 452, 18, COLORS[1].main, "center");
     text("1 Player: you are P1 against the computer.   Dash recharges in 1.5 s.   M: mute", W / 2, 484, 15, "#8f9cf0", "center", "normal");
     text("Win streak vs computer: " + streak + "     Best streak: " + best, W / 2, 516, 18, "#ffe08a", "center");
@@ -555,17 +562,20 @@
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = "#000"; ctx.fillRect(0, 0, cw, ch);
     ctx.setTransform(scale, 0, 0, scale, offX, offY);
+    ctx.save();
     ctx.beginPath(); ctx.rect(0, 0, W, H); ctx.clip();
     if (state === "title") {
       ctx.fillStyle = "#07080f"; ctx.fillRect(0, 0, W, H);
       ctx.beginPath(); ctx.arc(CX, 330, 230, 0, Math.PI * 2); ctx.fillStyle = "#10152e"; ctx.fill();
       drawTitle();
+      ctx.restore();
       return;
     }
     drawArena();
     drawHud();
     drawOverlays();
     if (state === "matchEnd") drawMatchEnd();
+    ctx.restore();
   }
 
   // ---------- loop ----------

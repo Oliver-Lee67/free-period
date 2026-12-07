@@ -51,3 +51,24 @@ test("game catalog is valid", () => {
     assert.ok(fs.existsSync(path.join(root, thumb)), g.id + ": missing " + thumb);
   }
 });
+
+// Heuristic guard against clip-region accumulation: ctx.clip() without save()/restore()
+// makes every frame's clip stack on the previous one until the next resize, so frame cost
+// grows over time. In every game file, (1) each .clip( must be immediately preceded (among
+// save/restore calls) by a .save(, and (2) .restore( calls must be at least as many as
+// .clip( calls (a render() with an early return needs a restore on both exits).
+test("game files save before and restore after every clip()", () => {
+  const bad = [];
+  for (const f of files) {
+    if (!/[\\/]games[\\/].*\.js$/.test(f)) continue;
+    const text = fs.readFileSync(f, "utf8");
+    const rel = path.relative(root, f);
+    let last = "", clips = 0, restores = 0;
+    for (const m of text.matchAll(/\.(save|restore|clip)\(/g)) {
+      if (m[1] === "clip") { clips++; if (last !== "save") bad.push(rel + ": clip() not preceded by save()"); }
+      else { last = m[1]; if (m[1] === "restore") restores++; }
+    }
+    if (restores < clips) bad.push(rel + ": " + clips + " clip(), " + restores + " restore()");
+  }
+  assert.deepEqual(bad, []);
+});
