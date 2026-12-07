@@ -27,4 +27,12 @@ window.GAMES = [
     controls: "Mouse or Left/Right: move. Space / click: launch ball and fire laser. P: pause. M: mute.",
     added: "2026-12-05",
   },
+  {
+    id: "swarm",
+    title: "Swarm",
+    description: "Hold the arena against waves of chasers, dashers, splitters and shooters, upgrading between waves.",
+    category: "Action",
+    controls: "WASD: move. Mouse: aim, hold left button to fire. F: auto-fire. 1/2/3 or click: pick upgrade. P: pause. M: mute.",
+    added: "2026-12-05",
+  },
 ];
