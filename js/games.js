@@ -35,4 +35,12 @@ window.GAMES = [
     controls: "WASD: move. Mouse: aim, hold left button to fire. F: auto-fire. 1/2/3 or click: pick upgrade. P: pause. M: mute.",
     added: "2026-12-05",
   },
+  {
+    id: "flowline",
+    title: "Flowline",
+    description: "Rotate pipe tiles to carry water from the source to every outlet, on bigger grids each puzzle.",
+    category: "Puzzle",
+    controls: "Click / Space: rotate clockwise. Right-click / Z: counter-clockwise. Arrows / WASD: move cursor. P: pause. M: mute.",
+    added: "2026-12-05",
+  },
 ];
