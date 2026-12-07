@@ -43,4 +43,12 @@ window.GAMES = [
     controls: "Click / Space: rotate clockwise. Right-click / Z: counter-clockwise. Arrows / WASD: move cursor. P: pause. M: mute.",
     added: "2026-12-05",
   },
+  {
+    id: "sumo",
+    title: "Sumo Rings",
+    description: "Shove your rival off a shrinking platform in a momentum-heavy duel, against a friend or the computer.",
+    category: "2 Player",
+    controls: "P1: WASD move, Q dash. P2: Arrows move, / or Right Shift dash. 1/2: pick mode. P: pause. M: mute.",
+    added: "2026-12-05",
+  },
 ];
