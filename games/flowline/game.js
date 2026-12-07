@@ -103,6 +103,7 @@
     for (var i = 0; i < size * size; i++) { anim.push(0); }
     curX = puzzle.source.x; curY = puzzle.source.y;
     layout(); refresh();
+    savedLevel = level;
     save(KEY_LEVEL, String(level));
     if (level > best) { best = level; save(KEY_BEST, String(best)); }
     state = "play";
@@ -119,6 +120,9 @@
     refresh();
     if (FP.isSolved(puzzle)) {
       computeDist(); fillT = 0; state = "fill"; sfx.solve();
+      // save progress now, so leaving on the Solved screen resumes at the next puzzle
+      savedLevel = level + 1; save(KEY_LEVEL, String(savedLevel));
+      if (savedLevel > best) { best = savedLevel; save(KEY_BEST, String(best)); }
     } else if (count(wet) > before) sfx.link();
     else sfx.turn();
   }
@@ -146,8 +150,8 @@
 
   window.addEventListener("keydown", function (e) {
     var k = e.code;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;   // leave browser shortcuts alone
     if (k === "Space" || k === "ArrowLeft" || k === "ArrowRight" || k === "ArrowUp" || k === "ArrowDown" || k === "Enter") e.preventDefault();
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
     var dx = 0, dy = 0;
     if (k === "ArrowLeft" || k === "KeyA") dx = -1;
     else if (k === "ArrowRight" || k === "KeyD") dx = 1;
