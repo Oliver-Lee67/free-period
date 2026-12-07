@@ -222,8 +222,8 @@
 
   window.addEventListener("keydown", function (e) {
     var k = e.code;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;   // leave browser shortcuts alone
     if (k === "Space" || k === "ArrowLeft" || k === "ArrowRight" || k === "ArrowUp" || k === "ArrowDown" || k === "Enter") e.preventDefault();
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
     keys[k] = true;
     if (k === "Space" || k === "Enter") { if (!e.repeat) confirmKey(); }
     else if (k === "KeyP" || k === "Escape") { if (!e.repeat) { if (state === "play") pause(); else if (state === "paused") resume(); } }

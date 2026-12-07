@@ -156,8 +156,8 @@
 
   window.addEventListener("keydown", function (e) {
     var k = e.code;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;   // leave browser shortcuts alone
     if (k === "Space" || k === "ArrowLeft" || k === "ArrowRight" || k === "ArrowUp" || k === "ArrowDown" || k === "Enter") e.preventDefault();
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (k === "ArrowLeft") keyL = true;
     else if (k === "ArrowRight") keyR = true;
     else if (k === "Space") { if (!e.repeat) primary(); }
@@ -537,7 +537,14 @@
     ctx.strokeStyle = "#35e0ff"; ctx.lineWidth = 2; rrect(W / 2 - 270, H / 2 - h / 2, 540, h, 16); ctx.stroke();
   }
 
+  var cursorMode = "";
+  function setCursor() {   // hide the pointer only during active play
+    var want = state === "play" ? "none" : "default";
+    if (want !== cursorMode) { cursorMode = want; canvas.style.cursor = want; }
+  }
+
   function render() {
+    setCursor();
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.fillStyle = "#07080f"; ctx.fillRect(0, 0, canvas.width, canvas.height);
     ctx.setTransform(scale, 0, 0, scale, offX, offY);

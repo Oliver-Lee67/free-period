@@ -103,11 +103,11 @@
   }
   window.addEventListener("keydown", function (e) {
     var k = e.code;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;   // leave browser shortcuts alone
     if (k === "Space" || k === "ArrowUp" || k === "ArrowDown" || k === "ArrowLeft" || k === "ArrowRight" || k === "Enter") e.preventDefault();
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (k === "KeyP" || k === "Escape") { if (!e.repeat) togglePause(); return; }
     if (k === "KeyM") { if (!e.repeat) setMuted(!muted); return; }
-    if (e.repeat) return;
+    if (e.repeat) { keys[k] = true; return; }   // auto-repeat restores a still-held key after pause/blur (no jump)
     if (k === "Enter") { confirm(); return; }
     if (JUMP.indexOf(k) >= 0 && mode !== "play") { confirm(); return; }
     audio();
@@ -160,7 +160,8 @@
 
   // ---------- rendering ----------
   function fmt(t) {
-    var m = Math.floor(t / 60), s = t - m * 60;
+    var cs = Math.round(t * 100);   // round to centiseconds first, then split
+    var m = Math.floor(cs / 6000), s = (cs - m * 6000) / 100;
     return m + ":" + (s < 10 ? "0" : "") + s.toFixed(2);
   }
   function text(str, x, y, size, color, align, weight) {

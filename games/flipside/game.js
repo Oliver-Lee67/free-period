@@ -120,8 +120,8 @@
 
   window.addEventListener("keydown", function (e) {
     var k = e.code;
+    if (e.ctrlKey || e.metaKey || e.altKey) return;   // leave browser shortcuts alone
     if (k === "Space" || k === "ArrowUp" || k === "ArrowDown" || k === "Enter") e.preventDefault();
-    if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (k === "Space" || k === "ArrowUp" || k === "ArrowDown") { if (!e.repeat) primary(); }
     else if (k === "Enter") { if (!e.repeat) confirmKey(); }
     else if (k === "KeyP" || k === "Escape") { if (!e.repeat) togglePause(); }
@@ -443,11 +443,6 @@
     render();
     window.requestAnimationFrame(frame);
   }
-
-  // Test/inspection hook (read-only snapshot).
-  window.__flipside = function () {
-    return { state: state, dist: dist, metres: metres(), speed: speed, py: py, grav: grav, grounded: grounded, best: best, overT: overT, scroll: scroll, obstacles: obstacles, t: t };
-  };
 
   reset();
   state = "title";

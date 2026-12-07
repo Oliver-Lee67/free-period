@@ -120,6 +120,9 @@
 
     // The page itself must never scroll from game keys.
     document.addEventListener("keydown", function (e) {
+      if (e.ctrlKey || e.metaKey || e.altKey) return;   // browser shortcuts (Alt+Left = Back) pass through
+      var t = e.target;   // let focused buttons, links and form controls handle Space/arrows themselves
+      if (t && t.closest && t.closest("button, a, input, select, textarea, [contenteditable]")) return;
       var k = e.key;
       if (k === " " || k === "Spacebar" || k === "ArrowUp" || k === "ArrowDown" ||
           k === "ArrowLeft" || k === "ArrowRight" || k === "PageUp" || k === "PageDown") {
