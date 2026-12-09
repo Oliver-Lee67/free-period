@@ -8,5 +8,7 @@
       "onAutoForward": "openBrowser"
     }
   },
-  "postStartCommand": "nohup setsid python3 -m http.server 8080 > /tmp/fp-server.log 2>&1 < /dev/null &"
+  "postAttachCommand": {
+    "site": "pgrep -f '[h]ttp.server 8080' > /dev/null || python3 -m http.server 8080"
+  }
 }
