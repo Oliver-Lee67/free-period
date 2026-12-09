@@ -67,8 +67,8 @@
       if (v && out.indexOf(v) < 0) out.push(v);
     }
     function attr(attrs, name) {
-      var m = new RegExp("(?:^|\\s)" + name + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)')", "i").exec(attrs);
-      return m ? (m[1] !== undefined ? m[1] : m[2]).trim() : null;
+      var m = new RegExp("(?:^|\\s)" + name + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s\"'>]+))", "i").exec(attrs);
+      return m ? (m[1] !== undefined ? m[1] : m[2] !== undefined ? m[2] : m[3]).trim() : null;
     }
     while ((tag = tagRe.exec(text))) {
       var src = attr(tag[2], "src");

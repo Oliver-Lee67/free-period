@@ -103,3 +103,8 @@ test("shim: leaves working storage untouched", () => {
   vm.runInContext(O.SHIM, ctx);
   assert.equal(vm.runInContext("window.localStorage", ctx), fake);
 });
+
+test("localRefs catches unquoted attribute values", () => {
+  const html = "<script src=game.js></script><link rel=stylesheet href=css/a.css><img src=" + "https:" + "//x.example/a.png>";
+  assert.deepEqual(O.localRefs(html), ["game.js", "css/a.css"]);
+});

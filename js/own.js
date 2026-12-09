@@ -31,10 +31,11 @@
     try { if (frame) frame.focus(); } catch (e) { /* ignore */ }
   }
 
-  // A rejected file goes back to the drop area (ending any game that was playing) with the reason.
+  // A rejected file never ends a game that is playing: the reason goes in the note instead.
   function showMessage(text) {
-    reset();
+    if (url) { note.textContent = text; note.hidden = false; return; }
     status.textContent = text;
+    drop.hidden = false;
   }
 
   function mountFrame() {
