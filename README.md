@@ -49,7 +49,7 @@ Use this when GitHub Pages is blocked at your school. A codespace is a small com
 **The first time:**
 
 1. Click the **Open in GitHub Codespaces** button at the top of this page (or go to `https://codespaces.new/Oliver-Lee67/free-period?quickstart=1`).
-2. Click **Create codespace**.
+2. Click **Create new codespace**.
 3. Wait for it to start. The first start takes a minute or two.
 4. The site opens by itself in a new tab. If nothing opens (some browsers block pop-ups), click the **Ports** tab at the bottom of the editor, then the globe icon next to port 8080.
 5. Bookmark the site's tab. Its address ends in `-8080.app.github.dev/`.
