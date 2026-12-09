@@ -9,6 +9,6 @@
     }
   },
   "postAttachCommand": {
-    "site": "pgrep -f '[h]ttp.server 8080' > /dev/null || python3 -m http.server 8080"
+    "site": "sh .devcontainer/start.sh"
   }
 }

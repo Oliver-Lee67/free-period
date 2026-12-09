@@ -63,6 +63,8 @@ If the site shows an error page saying **502**, the site is still starting. Wait
 2. Click **Resume this codespace**. This brings back the same codespace, so it keeps your bookmark working.
 3. Your bookmark works again once the codespace is running. If it shows the **502** error, wait a few seconds and reload.
 
+Each time the codespace opens, it gets the newest version of the site from GitHub, so new games show up by themselves.
+
 Things to know:
 
 - **Only you can see it.** The site in your codespace is private to your GitHub account. Each friend can click the button with their own account to get their own codespace.
@@ -70,6 +72,7 @@ Things to know:
 - **It uses free hours.** Free GitHub accounts get a monthly allowance of Codespaces hours, and a running codespace uses them. Codespaces you no longer need can be deleted at `github.com/codespaces`.
 - **It may be blocked too.** If your school blocks `app.github.dev`, this won't work either.
 - **Saves are tied to the address.** Your saves belong to that codespace's address. A new codespace has a new address, so it starts empty. Use a [save code](#save-codes) to move your progress.
+- **Older codespaces don't update themselves.** If yours was made before 9 December 2026, set it up once: in its terminal, run `git pull`, then press F1 and run **Codespaces: Rebuild Container**.
 
 ## Edit or preview in Codespaces
 
@@ -80,6 +83,8 @@ You can also use a codespace to change the site.
 3. Edit files in the editor, then reload the browser tab to see your change.
 
 Remember to commit and push your edits, or they won't show up on your GitHub Pages site or in new codespaces.
+
+Each time the codespace opens, it gets the newest version from GitHub. It never overwrites your own work: if you have commits that aren't on GitHub yet, or edits that clash with the update, it skips the update and says so in the terminal.
 
 ## Share your codespace's link (last resort)
 
