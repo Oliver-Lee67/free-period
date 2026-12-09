@@ -80,3 +80,12 @@ test("own.html loads only scripts that exist", () => {
   assert.ok(srcs.includes("js/own.js"), "own.html must load js/own.js");
   for (const s of srcs) assert.ok(fs.existsSync(path.join(root, s)), s + " is missing");
 });
+
+test("play your own keeps the exact sandbox and permissions", () => {
+  const js = fs.readFileSync(path.join(root, "js", "own.js"), "utf8");
+  assert.ok(js.includes('"allow-scripts allow-pointer-lock allow-forms allow-modals"'), "sandbox string changed");
+  assert.ok(js.includes('"fullscreen; autoplay; gamepad"'), "allow string changed");
+  for (const bad of ["allow-same-origin", "allow-top-navigation", "allow-popups"]) {
+    assert.ok(!js.includes(bad), "js/own.js must not contain " + bad);
+  }
+});

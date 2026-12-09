@@ -83,7 +83,7 @@ A code that is damaged or doesn't belong to this site is refused and changes not
 Some school laptops block scripts in HTML files opened from disk; opening the same file through the site runs it from the site's web address.
 
 1. On the portal, click **Play your own**.
-2. Drop your `.html` file onto the page, or click **Choose file**.
+2. Drop your `.html` file onto the page, or click **Choose file**. To switch games, drop another file onto the game that is playing, or click **Open another file**.
 
 It handles single-file games only: a game that needs other files (scripts, images, sounds) next to it will be missing those parts. Nothing is kept or uploaded, and the game can't see your Free Period saves. A game's own high scores last only until you leave, refresh or press Restart.
 

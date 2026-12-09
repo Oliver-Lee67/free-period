@@ -18,6 +18,7 @@
   var url = "";
   var title = "";
   var frame = null;
+  var readSeq = 0;   // bumped by every new file and by reset(), so a slow read never overrides a newer action
 
   function revoke() {
     if (url) { URL.revokeObjectURL(url); url = ""; }
@@ -75,22 +76,40 @@
     mountFrame();
   }
 
+  // Of several files, play the first HTML one; if none is, the first, so its "isn't an HTML file" message shows.
+  function pickFile(files) {
+    var list = Array.prototype.slice.call(files || []);
+    for (var i = 0; i < list.length; i++) {
+      if (FPOwnFile.isHtmlFile(list[i].name, list[i].type)) return list[i];
+    }
+    return list[0] || null;
+  }
+
+  function showOpening() {
+    if (url) { note.textContent = "Opening\u2026"; note.hidden = false; return; }
+    status.textContent = "Opening\u2026";
+  }
+
   function playFile(file) {
+    var seq = ++readSeq;
     if (!FPOwnFile.isHtmlFile(file.name, file.type)) {
       showMessage("That isn't an HTML file. Pick a file ending in .html.");
       return;
     }
+    showOpening();
     var reader = new FileReader();
-    reader.onerror = function () { showMessage("Couldn't read that file."); };
+    reader.onerror = function () { if (seq === readSeq) showMessage("Couldn't read that file."); };
     reader.onload = function () {
-      var text = String(reader.result || "");
+      if (seq !== readSeq) return;
+      var text = FPOwnFile.decodeHtml(new Uint8Array(reader.result));
       if (!text.trim()) { showMessage("That file is empty."); return; }
       start(text, file);
     };
-    reader.readAsText(file);
+    reader.readAsArrayBuffer(file);
   }
 
   function reset() {
+    readSeq++;
     revoke();
     if (frame && frame.parentNode) frame.parentNode.removeChild(frame);
     frame = null;
@@ -109,7 +128,7 @@
   var input = $("file-input");
   $("choose").addEventListener("click", function () { input.click(); });
   input.addEventListener("change", function () {
-    var file = input.files && input.files[0];
+    var file = pickFile(input.files);   // before clearing: the list empties with the input
     input.value = "";   // so choosing the same file again fires change
     if (file) playFile(file);
   });
@@ -125,14 +144,27 @@
   document.addEventListener("drop", function (e) {
     e.preventDefault();
     stopDragging();
-    var files = e.dataTransfer && e.dataTransfer.files;
-    if (files && files[0]) playFile(files[0]);
+    var file = pickFile(e.dataTransfer && e.dataTransfer.files);
+    if (file) playFile(file);
   });
 
-  $("another").addEventListener("click", reset);
+  // A file dropped onto the playing game is forwarded by the stand-in script in the frame.
+  // Only the current game frame is listened to, and only for this one message.
+  window.addEventListener("message", function (e) {
+    if (!frame || e.source !== frame.contentWindow) return;
+    var d = e.data;
+    if (!d || d.type !== "fp-own-drop" || !Array.isArray(d.files)) return;
+    var files = d.files.filter(function (f) { return f instanceof File; });
+    var file = pickFile(files);
+    if (file) playFile(file);
+  });
+
+  $("another").addEventListener("click", function () { reset(); $("choose").focus(); });
   // A cross-origin sandboxed frame can't be reloaded in place, so Restart mounts a fresh one.
   $("restart").addEventListener("click", function () { if (url) mountFrame(); });
   window.addEventListener("pagehide", revoke);
+  // A page restored from the back-forward cache has lost its game's URL: start clean.
+  window.addEventListener("pageshow", function (e) { if (e.persisted) reset(); });
 
   // Fullscreen on the container so the game fills the screen
   $("fullscreen").addEventListener("click", function () {

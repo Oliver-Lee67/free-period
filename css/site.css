@@ -251,3 +251,5 @@ main h2 { font-size: 1.05rem; color: var(--muted); font-weight: 600; margin-bott
 .drop-zone h2 { font-size: 1.2rem; margin-bottom: 16px; }
 .drop-zone p { margin-top: 14px; }
 body.dragging .drop-zone { border-color: var(--accent); }
+/* Short screens (high zoom, landscape phones): the stage scrolls so the drop area is never clipped. The game view never overflows. */
+.stage-own { overflow-y: auto; }

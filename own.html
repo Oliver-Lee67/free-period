@@ -7,7 +7,7 @@
   <link rel="stylesheet" href="css/site.css">
 </head>
 <body class="player-page">
-  <div id="stage" class="stage">
+  <div id="stage" class="stage stage-own">
     <header id="bar" class="topbar player-bar">
       <a id="back" class="icon-btn back" href="index.html" aria-label="Back to all games" title="Back to all games">&larr;</a>
       <h1 id="game-title" class="player-title">Play your own</h1>
@@ -15,7 +15,7 @@
       <button id="restart" class="icon-btn" type="button" aria-label="Restart game" title="Restart game" hidden>&#8635;</button>
       <button id="fullscreen" class="icon-btn" type="button" aria-label="Fullscreen" title="Fullscreen" hidden>&#9974;</button>
     </header>
-    <p id="own-note" class="controls-text muted" hidden></p>
+    <p id="own-note" class="controls-text muted" role="status" hidden></p>
     <section id="drop" class="drop-zone">
       <h2>Drop an HTML game file here</h2>
       <button id="choose" class="btn" type="button">Choose file</button>
