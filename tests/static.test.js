@@ -6,7 +6,7 @@ const path = require("node:path");
 const vm = require("node:vm");
 
 const root = path.join(__dirname, "..");
-const SCAN = ["index.html", "play.html", "css", "js", "games"];
+const SCAN = ["index.html", "play.html", "own.html", "css", "js", "games"];
 const CATEGORIES = ["Action", "Arcade", "Puzzle", "Platformer", "2 Player"];
 
 function walk(p, out) {
@@ -71,4 +71,12 @@ test("game files save before and restore after every clip()", () => {
     if (restores < clips) bad.push(rel + ": " + clips + " clip(), " + restores + " restore()");
   }
   assert.deepEqual(bad, []);
+});
+
+test("own.html loads only scripts that exist", () => {
+  const html = fs.readFileSync(path.join(root, "own.html"), "utf8");
+  const srcs = [...html.matchAll(/<script[^>]*\ssrc="([^"]+)"/g)].map((m) => m[1]);
+  assert.ok(srcs.includes("js/ownfile.js"), "own.html must load js/ownfile.js");
+  assert.ok(srcs.includes("js/own.js"), "own.html must load js/own.js");
+  for (const s of srcs) assert.ok(fs.existsSync(path.join(root, s)), s + " is missing");
 });

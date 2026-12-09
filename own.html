@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Play your own</title>
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="player-page">
+  <div id="stage" class="stage">
+    <header id="bar" class="topbar player-bar">
+      <a id="back" class="icon-btn back" href="index.html" aria-label="Back to all games" title="Back to all games">&larr;</a>
+      <h1 id="game-title" class="player-title">Play your own</h1>
+      <button id="another" class="btn btn-small" type="button" hidden>Open another file</button>
+      <button id="restart" class="icon-btn" type="button" aria-label="Restart game" title="Restart game" hidden>&#8635;</button>
+      <button id="fullscreen" class="icon-btn" type="button" aria-label="Fullscreen" title="Fullscreen" hidden>&#9974;</button>
+    </header>
+    <p id="own-note" class="controls-text muted" hidden></p>
+    <section id="drop" class="drop-zone">
+      <h2>Drop an HTML game file here</h2>
+      <button id="choose" class="btn" type="button">Choose file</button>
+      <input id="file-input" type="file" accept=".html,.htm,text/html" hidden>
+      <p class="muted">Works with games that are one single .html file. Nothing is kept: leaving or refreshing this page erases it.</p>
+      <p id="drop-status" class="status" role="status"></p>
+    </section>
+    <div id="frame-wrap" class="frame-wrap" hidden></div>
+  </div>
+
+  <script src="js/config.js"></script>
+  <script src="js/ownfile.js"></script>
+  <script src="js/own.js"></script>
+</body>
+</html>

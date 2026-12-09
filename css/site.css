@@ -235,3 +235,19 @@ main h2 { font-size: 1.05rem; color: var(--muted); font-weight: 600; margin-bott
 
 .not-found { max-width: 440px; margin: 15vh auto 0; text-align: center; display: grid; gap: 12px; justify-items: center; }
 .not-found[hidden] { display: none; }
+
+/* Play your own: drop area */
+.drop-zone {
+  box-sizing: border-box;
+  width: calc(100% - 40px);
+  max-width: 560px;
+  margin: 40px auto;
+  padding: 32px 24px;
+  text-align: center;
+  border: 2px dashed var(--line);
+  border-radius: var(--radius);
+}
+.drop-zone[hidden] { display: none; }
+.drop-zone h2 { font-size: 1.2rem; margin-bottom: 16px; }
+.drop-zone p { margin-top: 14px; }
+body.dragging .drop-zone { border-color: var(--accent); }
