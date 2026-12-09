@@ -54,11 +54,13 @@ Use this when GitHub Pages is blocked at your school. A codespace is a small com
 4. The site opens by itself in a new tab. If nothing opens (some browsers block pop-ups), click the **Ports** tab at the bottom of the editor, then the globe icon next to port 8080.
 5. Bookmark the site's tab. Its address ends in `-8080.app.github.dev/`.
 
+If the site shows an error page saying **502**, the site is still starting. Wait a few seconds and reload.
+
 **Coming back later:**
 
 1. Click the same button.
 2. Click **Resume this codespace**. This brings back the same codespace, so it keeps your bookmark working.
-3. Your bookmark works again once the codespace is running.
+3. Your bookmark works again once the codespace is running. If it shows the **502** error, wait a few seconds and reload.
 
 Things to know:
 
