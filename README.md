@@ -2,6 +2,10 @@
 
 A small website of quick games for the minutes between things. It is plain HTML, CSS and JavaScript: there is nothing to install and nothing to build. Your progress (best scores, favorites, recently played) is saved in your own browser, and nothing is sent anywhere.
 
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Oliver-Lee67/free-period?quickstart=1)
+
+Click the button to play in a codespace, with nothing to set up. See [Play in a codespace](#play-in-a-codespace) for the details.
+
 The games:
 
 - **Flipside** (Arcade): flip gravity to dodge spikes, gaps and blocks in a runner that never slows down.
@@ -20,6 +24,8 @@ You need a free GitHub account. Then:
 
 You now have your own copy under your account. Changes you make to it do not affect the original.
 
+On your copy, the **Open in GitHub Codespaces** button at the top of this file still points to the original. To fix that, edit this file and change `Oliver-Lee67/free-period` in the button's link to `<your-username>/<repo-name>`.
+
 ## Put it online with GitHub Pages
 
 1. Open your copy on GitHub and click **Settings**.
@@ -36,19 +42,45 @@ https://<your-username>.github.io/<repo-name>/
 
 Share that link. It keeps working without you doing anything, and it works on any computer or phone with a browser.
 
+## Play in a codespace
+
+Use this when GitHub Pages is blocked at your school. A codespace is a small computer in GitHub's cloud that runs the site for you, and you open it in your browser. You need a free GitHub account, signed in.
+
+**The first time:**
+
+1. Click the **Open in GitHub Codespaces** button at the top of this page (or go to `https://codespaces.new/Oliver-Lee67/free-period?quickstart=1`).
+2. Click **Create codespace**.
+3. Wait for it to start. The first start takes a minute or two.
+4. The site opens by itself in a new tab. If nothing opens (some browsers block pop-ups), click the **Ports** tab at the bottom of the editor, then the globe icon next to port 8080.
+5. Bookmark the site's tab. Its address ends in `-8080.app.github.dev/`.
+
+**Coming back later:**
+
+1. Click the same button.
+2. Click **Resume this codespace**. This brings back the same codespace, so it keeps your bookmark working.
+3. Your bookmark works again once the codespace is running.
+
+Things to know:
+
+- **Only you can see it.** The site in your codespace is private to your GitHub account. Each friend can click the button with their own account to get their own codespace.
+- **It sleeps when idle.** A codespace goes to sleep after about 30 minutes without activity. You can change this at `github.com/settings/codespaces`. Use the button and **Resume** to wake it up.
+- **It uses free hours.** Free GitHub accounts get a monthly allowance of Codespaces hours, and a running codespace uses them. Codespaces you no longer need can be deleted at `github.com/codespaces`.
+- **It may be blocked too.** If your school blocks `app.github.dev`, this won't work either.
+- **Saves are tied to the address.** Your saves belong to that codespace's address. A new codespace has a new address, so it starts empty. Use a [save code](#save-codes) to move your progress.
+
 ## Edit or preview in Codespaces
 
-A codespace is a free editor and test computer that runs in your browser.
+You can also use a codespace to change the site.
 
 1. On your copy of the repository, click **Code**, then the **Codespaces** tab, then **Create codespace on main**.
 2. Wait for it to start. The site opens by itself in a browser tab (it is served on port 8080).
 3. Edit files in the editor, then reload the browser tab to see your change.
 
-The preview is private: only you can open it. To share your game with other people, use GitHub Pages (above). Remember to commit and push your edits, or they will not show up on your GitHub Pages site.
+Remember to commit and push your edits, or they won't show up on your GitHub Pages site or in new codespaces.
 
-## If GitHub Pages is blocked at your school
+## Share your codespace's link (last resort)
 
-If your school blocks `github.io`, you can share the preview from your codespace instead. Read the warnings first.
+The safest way to share is to send friends this repository. They can each click **Open in GitHub Codespaces** with their own account. If that isn't possible, you can make your own codespace's site public. Read the warnings first.
 
 1. Open your codespace (see above).
 2. In the terminal, run:
