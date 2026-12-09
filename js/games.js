@@ -59,4 +59,12 @@ window.GAMES = [
     controls: "Arrows / A D: run. Space / W / Up: jump (hold for height), wall-jump off walls. P: pause. M: mute.",
     added: "2026-12-05",
   },
+  {
+    id: "anime-battlegrounds",
+    title: "Anime Battlegrounds",
+    description: "Fight through seven realms in a 3D arena brawler with combos, blocks, dashes and awakened abilities.",
+    category: "Action",
+    controls: "WASD / arrows: move. Mouse: camera. Left click: attack. F: block. Q: dash. Space: jump. Left Shift: sprint. 1-4: abilities. G: awaken. R: unique move. Tab: lock on. Esc / P: pause (the full list is in the pause menu).",
+    added: "2026-12-09",
+  },
 ];

@@ -18,10 +18,15 @@ function walk(p, out) {
 }
 const files = SCAN.flatMap((p) => walk(path.join(root, p), []));
 
+// Links that appear only as text in a message and are never fetched. Unity's WebGL loader
+// (games/anime-battlegrounds/Build/WebGL.loader.js) names this Firefox bug in a warning.
+const TEXT_ONLY_URLS = ["https://bugzilla.mozilla.org/show_bug.cgi?id=1670675"];
+
 test("no external URLs and no absolute paths in site files", () => {
   const bad = [];
   for (const f of files) {
-    const text = fs.readFileSync(f, "utf8").replace(/http:\/\/www\.w3\.org\/2000\/svg/g, "");
+    let text = fs.readFileSync(f, "utf8").replace(/http:\/\/www\.w3\.org\/2000\/svg/g, "");
+    for (const u of TEXT_ONLY_URLS) text = text.split(u).join("");
     const rel = path.relative(root, f);
     if (/https?:\/\//.test(text)) bad.push(rel + ": external URL");
     if (/(?:src|href)=["']\/|url\(\s*["']?\//.test(text)) bad.push(rel + ": absolute path");
@@ -69,6 +74,22 @@ test("game files save before and restore after every clip()", () => {
       else { last = m[1]; if (m[1] === "restore") restores++; }
     }
     if (restores < clips) bad.push(rel + ": " + clips + " clip(), " + restores + " restore()");
+  }
+  assert.deepEqual(bad, []);
+});
+
+// Unity WebGL builds can phone home (analytics) from inside their compressed engine files,
+// which the URL scan above cannot read. Every Unity game page must limit connections to the site.
+test("Unity game pages block outside connections", () => {
+  const bad = [];
+  for (const id of fs.readdirSync(path.join(root, "games"))) {
+    const page = path.join(root, "games", id, "index.html");
+    if (!fs.existsSync(page)) continue;
+    const html = fs.readFileSync(page, "utf8");
+    if (!html.includes("createUnityInstance")) continue;
+    if (!html.includes(`<meta http-equiv="Content-Security-Policy" content="connect-src 'self' blob: data:">`)) {
+      bad.push("games/" + id + "/index.html: missing connect-src CSP");
+    }
   }
   assert.deepEqual(bad, []);
 });

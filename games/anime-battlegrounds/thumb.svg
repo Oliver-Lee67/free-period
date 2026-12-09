@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 200">
+<rect width="320" height="200" fill="#0b0d1c"/>
+<g fill="#262c5a"><path d="M26 0 L50 0 L62 150 L38 150 Z"/><path d="M270 0 L294 0 L282 150 L258 150 Z"/></g>
+<g fill="#3b2b63"><path d="M90 14 L102 14 L106 124 L94 124 Z"/><path d="M218 14 L230 14 L226 124 L214 124 Z"/></g>
+<ellipse cx="160" cy="162" rx="152" ry="38" fill="#1c2346"/>
+<ellipse cx="160" cy="162" rx="106" ry="25" fill="none" stroke="#35e0ff" stroke-width="7"/>
+<g fill="#35e0ff">
+  <circle cx="102" cy="90" r="11"/>
+  <path d="M93 103 L113 103 L117 138 L111 166 L103 166 L106 142 L100 142 L95 166 L87 166 L90 138 Z"/>
+  <path d="M110 106 L140 94 L143 101 L114 116 Z"/>
+  <path d="M95 108 L80 124 L86 128 L99 116 Z"/>
+</g>
+<g transform="translate(320 0) scale(-1 1)" fill="#ffa94d">
+  <circle cx="102" cy="90" r="11"/>
+  <path d="M93 103 L113 103 L117 138 L111 166 L103 166 L106 142 L100 142 L95 166 L87 166 L90 138 Z"/>
+  <path d="M110 106 L140 94 L143 101 L114 116 Z"/>
+  <path d="M95 108 L80 124 L86 128 L99 116 Z"/>
+</g>
+<polygon points="160.0 66.0 163.4 87.7 174.1 81.9 168.3 92.6 190.0 96.0 168.3 99.4 174.1 110.1 163.4 104.3 160.0 126.0 156.6 104.3 145.9 110.1 151.7 99.4 130.0 96.0 151.7 92.6 145.9 81.9 156.6 87.7" fill="#ffe066"/>
+<circle cx="160" cy="96" r="7" fill="#ffffff"/>
+<g stroke="#ffe066" stroke-width="3" stroke-linecap="round" opacity=".6"><path d="M160 52 L160 44"/><path d="M196 74 L204 68"/><path d="M124 74 L116 68"/><path d="M196 118 L204 124"/><path d="M124 118 L116 124"/></g>
+</svg>

@@ -14,6 +14,7 @@ The games:
 - **Flowline** (Puzzle): rotate pipe tiles to carry water from the source to every outlet, on bigger grids each puzzle.
 - **Sumo Rings** (2 Player): shove your rival off a shrinking platform in a momentum-heavy duel, against a friend or the computer.
 - **Ledge** (Platformer): run, jump and wall-jump through 12 spike-filled rooms in a race against your own best time.
+- **Anime Battlegrounds** (Action): fight through seven realms in a 3D arena brawler with combos, blocks, dashes and awakened abilities. It is a Unity game of about 17 MB, so the first load takes a little longer. It keeps its own save slots in the browser; use its Export button to back them up, because the site's save codes don't include them.
 
 ## Make your own copy
 
